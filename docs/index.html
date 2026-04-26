@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Text Summarizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">📝 AutoSummarizer</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#try-it">Try It</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO / LANDING ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h2>Summarize any text in seconds</h2>
+        <p>
+          <strong>Automatic Text Summarizer</strong> condenses long articles,
+          documents, and passages into concise, meaningful summaries — saving
+          you time while keeping the key information intact.
+        </p>
+        <a href="#try-it" class="btn btn-primary">Try It Now →</a>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="card-stack">
+          <div class="card card-back"></div>
+          <div class="card card-front">
+            <span class="card-lines"></span>
+            <span class="card-lines short"></span>
+            <span class="card-lines"></span>
+            <span class="card-lines short"></span>
+            <span class="card-lines"></span>
+          </div>
+          <div class="arrow-badge">→ Summary</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">About the Project</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast</h3>
+          <p>Get a summary instantly — no waiting, no server round-trips needed for the demo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Extractive</h3>
+          <p>Selects the most important sentences from the original text to form the summary.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h3>Extensible</h3>
+          <p>Designed to plug in a real NLP backend endpoint when you're ready to upgrade.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Responsive</h3>
+          <p>Works on desktop, tablet, and mobile out of the box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT ===== -->
+  <section id="try-it" class="try-it">
+    <div class="container">
+      <h2 class="section-title">Try It</h2>
+
+      <div class="notice-banner">
+        ⚠️ <strong>Demo mode:</strong> This demo runs entirely in your browser using an
+        <em>extractive</em> algorithm (it picks the first <em>N</em> sentences). A real
+        NLP backend can be wired in by updating <code>app.js</code> — see the comments inside.
+      </div>
+
+      <div class="editor-layout">
+        <!-- Input -->
+        <div class="editor-pane">
+          <label for="input-text" class="pane-label">Input Text</label>
+          <textarea
+            id="input-text"
+            placeholder="Paste or type your text here…"
+            rows="12"
+            spellcheck="true"
+          ></textarea>
+          <div class="pane-footer">
+            <span id="word-count" class="word-count">0 words</span>
+            <div class="controls">
+              <label for="sentence-count" class="control-label">Summary sentences:</label>
+              <input
+                type="number"
+                id="sentence-count"
+                min="1"
+                max="20"
+                value="3"
+                class="number-input"
+              />
+              <button id="summarize-btn" class="btn btn-primary">Summarize</button>
+              <button id="clear-btn" class="btn btn-secondary">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div class="editor-pane">
+          <label class="pane-label">Summary</label>
+          <div id="output-area" class="output-area" aria-live="polite">
+            <p class="placeholder-text">Your summary will appear here…</p>
+          </div>
+          <div class="pane-footer">
+            <span id="summary-word-count" class="word-count"></span>
+            <button id="copy-btn" class="btn btn-secondary" style="display:none;">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample texts -->
+      <div class="samples">
+        <span class="samples-label">Try a sample:</span>
+        <button class="sample-btn" data-sample="science">Science</button>
+        <button class="sample-btn" data-sample="history">History</button>
+        <button class="sample-btn" data-sample="tech">Technology</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <ol class="steps">
+        <li>
+          <div class="step-number">1</div>
+          <div class="step-body">
+            <h3>Input</h3>
+            <p>Paste or type any English text — articles, essays, reports, or any passage.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">2</div>
+          <div class="step-body">
+            <h3>Score</h3>
+            <p>Each sentence is scored based on word frequency. High-frequency content words
+               boost a sentence's score.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">3</div>
+          <div class="step-body">
+            <h3>Select</h3>
+            <p>The top-scoring sentences (up to the number you choose) are selected
+               and returned in their original order.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-number">4</div>
+          <div class="step-body">
+            <h3>Output</h3>
+            <p>The result is a compact, readable summary that preserves the most
+               important ideas from the source text.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Built with ♥ · 
+        <a
+          href="https://github.com/Baljeetpb16/automatic-text-summerizer"
+          target="_blank"
+          rel="noopener noreferrer"
+        >View on GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
